@@ -294,9 +294,9 @@ function platTable(){var p=P(),rows=[['有效单量','orders','int'],['实付 / 
  var pm=p.mt.orders+p.tb.orders;h+='<div style="margin-top:12px;font-size:12px">单量占比</div><div class="stack" style="margin-top:6px"><i style="width:'+(p.mt.orders/pm*100)+'%;background:#FFC300"></i><i style="width:'+(p.tb.orders/pm*100)+'%;background:#FF6A2B"></i></div><div class="note" style="margin-top:4px">美团 '+(p.mt.orders/pm*100).toFixed(1)+'% · 淘宝 '+(p.tb.orders/pm*100).toFixed(1)+'%</div>';
  return h}
 function marginBox(){var m=D.margin,g=D.gender;
- return '<div class="lbl">'+(m.label||'精确毛利')+'（'+m.exact_orders+'/'+m.total_orders+' 单，覆盖 '+m.coverage+'%）</div><div class="big num" style="margin:6px 0">'+cnt(m.gross,'money')+'</div><div class="note">毛利率 '+m.rate+'% · 扣赏金后 '+money(m.after_bounty)+'</div>'+
+ return '<div class="lbl">'+(m.label||'精确毛利')+'（'+m.exact_orders+'/'+m.total_orders+' 单，覆盖 '+m.coverage+'%）</div><div class="big num" style="margin:6px 0">'+cnt(m.gross,'money')+'</div><div class="note">毛利率 '+(isNum(m.rate)?m.rate+'%':'—')+' · 扣赏金后 '+money(m.after_bounty)+'</div>'+
  '<div style="margin:12px 0 5px;font-size:12px">覆盖率</div>'+hbar(m.coverage,'#8EE6A0')+'<p class="note" style="margin:8px 0 12px">'+esc(m.note)+'；到手 '+money(m.income)+'、成本 '+money(m.cost)+'（含包装 ¥3.07）。</p>'+
- '<div style="font-size:12px;margin-bottom:6px">'+PI('mt',1)+'美团称呼：先生 '+g.mt.male+' · 女士 '+g.mt.female+'</div><div class="stack"><i style="width:'+(g.mt.male/(g.mt.male+g.mt.female)*100)+'%;background:#8CC8FF"></i><i style="width:'+(g.mt.female/(g.mt.male+g.mt.female)*100)+'%;background:#FFB0C2"></i></div><div class="note" style="margin-top:6px">'+PI('tb',1)+'淘宝：'+esc(g.tb.note)+'</div>'}
+ '<div style="font-size:12px;margin-bottom:6px">'+PI('mt',1)+'美团称呼：'+((g.mt.male+g.mt.female)?'先生 '+g.mt.male+' · 女士 '+g.mt.female:esc(g.mt.note||'今日无单'))+'</div><div class="stack"><i style="width:'+(g.mt.male/(g.mt.male+g.mt.female||1)*100)+'%;background:#8CC8FF"></i><i style="width:'+(g.mt.female/(g.mt.male+g.mt.female||1)*100)+'%;background:#FFB0C2"></i></div><div class="note" style="margin-top:6px">'+PI('tb',1)+'淘宝：'+esc(g.tb.note)+'</div>'}
 
 /* ================= 营销 ================= */
 function vFeedback(){var fb=D.feedback||{status:'pending',pending_text:'待拉取，今晚 19:30 更新',items:[]},its=fb.items||[];
