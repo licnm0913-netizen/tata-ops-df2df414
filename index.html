@@ -308,12 +308,12 @@ function vFeedback(){var fb=D.feedback||{status:'pending',pending_text:'待拉�
  var st=function(n){if(!isNum(n))return '<span class="miss">未读到</span>';var s='';for(var i=1;i<=5;i++)s+='<span style="color:'+(i<=n?'#F0B429':'#DDE2DA')+'">★</span>';return s};
  var sv=function(v){return v==null?'<span class="miss">未读到</span>':esc(v)};
  var tile=function(l,v,n,col){return '<div class="tile"><div class="l">'+l+'</div><div class="v num" style="font-size:18px;color:'+(col||'#141A16')+'">'+v+'</div>'+(n?'<div class="note">'+n+'</div>':'')+'</div>'};
- var head='<div class="tiles t4" style="margin-bottom:8px">'+tile('带问题的评价',c.total,'淘宝闪购 '+(c['淘宝闪购']||0)+' · 美团 '+(c['美团']||0))+tile('差评（≤2 星）',c.bad,'','#B5543C')+tile('未回复',c.unreplied,'','#B5543C')+tile(PI('mt',1)+' 美团近 30 日差评',sv(mt.bad_30d),'内容未读到 · 申诉已驳回','#B5543C')+'</div>'+
-  '<div class="tiles t4" style="margin-bottom:12px">'+tile(PI('tb',1)+' 淘宝闪购评分',sv(tb.rating),'口味 '+sv(tb.taste)+' · 包装 '+sv(tb.packaging))+tile('淘宝 60 天好评率','口味 '+sv(tb.taste_good_60d),'包装 '+sv(tb.packaging_good_60d))+tile('淘宝 30 天复购率',sv(tb.repurchase_30d),'近 60 天评价 '+sv(tb.reviews_60d)+' 条')+tile(PI('mt',1)+' 美团评分',sv(mt.rating),'店铺分 '+sv(mt.shop_points))+'</div>'+
+ var head='<div class="tiles t4" style="margin-bottom:8px">'+tile('带问题的评价',c.total,'淘宝闪购 '+(c['淘宝闪购']||0)+' · 美团 '+(c['美团']||0))+tile('差评（≤2 星）',c.bad,'','#B5543C')+tile('未回复',c.unreplied,'','#B5543C')+tile(PI('mt',1)+' 美团近 30 日差评',sv(mt.bad_30d),isNum(mt.bad_30d)?'内容未读到':'评价管理页空白，未读到','#B5543C')+'</div>'+
+  '<div class="tiles t4" style="margin-bottom:12px">'+tile(PI('tb',1)+' 淘宝闪购评分',sv(tb.rating),'口味 '+sv(tb.taste)+' · 包装 '+sv(tb.packaging))+tile('淘宝 60 天好评率','口味 '+sv(tb.taste_good_60d),'包装 '+sv(tb.packaging_good_60d))+tile('淘宝 30 天复购率',sv(tb.repurchase_30d),'评价共 '+(tb.reviews!=null?sv(tb.reviews)+' 条':sv(tb.reviews_60d)+' 条'))+tile(PI('mt',1)+' 美团评分',sv(mt.rating),'店铺分 '+sv(mt.shop_points))+'</div>'+
   (Object.keys(tags).length?'<div class="chips" style="margin-bottom:10px">'+Object.keys(tags).map(function(t){return '<span class="chip">'+esc(t)+(tags[t]>1?' '+tags[t]:'')+'</span>'}).join('')+'</div>':'');
  var tbl='<div class="tw"><table class="t fbt"><tr><th style="text-align:left">日期</th><th style="text-align:left">平台</th><th style="text-align:left">星级</th><th style="text-align:left">菜品</th><th style="width:40%;text-align:left">评价内容</th><th style="text-align:left">问题</th><th>已回复</th></tr>'+its.map(function(x){
-  return '<tr style="text-align:left;vertical-align:top"><td class="num" style="white-space:nowrap;text-align:left">'+esc(x.date)+'</td><td style="white-space:nowrap;text-align:left">'+PI(x.platform==='美团'?'mt':'tb',1)+' '+esc(x.platform)+'</td><td style="white-space:nowrap">'+st(x.stars)+'</td><td>'+(x.dish?esc(x.dish):'<span class="nc">未写</span>')+'</td><td>'+esc(x.text)+'</td><td>'+(x.tag?'<span class="pill r" style="font-size:10.5px;padding:1px 7px">'+esc(x.tag)+'</span>':'—')+'</td><td>'+(x.replied===true?'<span style="color:#2E8B57;font-weight:700">是</span>'+(x.reply_date?'<div class="note">'+esc(x.reply_date)+'</div>':''):x.replied===false?'<b style="color:#B5543C">否</b>':'<span class="miss">未读到</span>')+'</td></tr>'}).join('')+'</table></div>';
- var foot='<p class="note" style="margin:10px 0 0">'+(fb.mt_pending?'美团：评价列表页打不开，逐条差评内容'+esc(fb.pending_text||'待拉取')+'。':'')+esc(mt.note||'')+' '+esc(tb.note||'')+'</p>';
+  return '<tr style="text-align:left;vertical-align:top"><td class="num" style="white-space:nowrap;text-align:left">'+esc(x.date)+'</td><td style="white-space:nowrap;text-align:left">'+PI(x.platform==='美团'?'mt':'tb',1)+' '+esc(x.platform)+'</td><td style="white-space:nowrap">'+st(x.stars)+'</td><td>'+(x.dish?esc(x.dish):'<span class="nc">未写</span>')+'</td><td>'+esc(x.text)+'</td><td>'+(x.tag?'<span class="pill r" style="font-size:10.5px;padding:1px 7px">'+esc(x.tag)+'</span>':'—')+(x.status?' <span class="pill g" style="font-size:10.5px;padding:1px 7px">'+esc(x.status)+'</span>':'')+'</td><td>'+(x.replied===true?'<span style="color:#2E8B57;font-weight:700">是</span>'+(x.reply_date?'<div class="note">'+esc(x.reply_date)+'</div>':''):x.replied===false?'<b style="color:#B5543C">否</b>':'<span class="miss">未读到</span>')+'</td></tr>'}).join('')+'</table></div>';
+ var foot='<p class="note" style="margin:10px 0 0">'+(fb.mt_pending?'美团：'+esc(fb.pending_text||'评价管理页打不开，逐条差评内容未读到')+'。':'')+esc(mt.note||'')+' '+esc(tb.note||'')+'</p>';
  return card('c12','💬','客户反馈','美团 · 淘宝闪购 差评与中评'+(fb.updated?' · '+esc(fb.updated)+' 拉取':''),head+tbl+foot)}
 function vMkt(){var pm=D.promo,b=D.bounty,g='<div class="grid">'+vFeedback();
  var pc=function(o,extra){var low=isNum(o.balance)&&o.balance<10;return '<div class="tiles t3"><div class="tile"><div class="l">今日消费</div><div class="v num">'+cnt(o.spend,'money')+'</div></div><div class="tile"><div class="l">曝光提升</div><div class="v num">'+cnt(o.expo)+'</div></div><div class="tile"><div class="l">进店提升</div><div class="v num">'+cnt(o.visit)+'</div></div></div>'+
@@ -333,7 +333,43 @@ function vMkt(){var pm=D.promo,b=D.bounty,g='<div class="grid">'+vFeedback();
  g+=card('c12','📝','投流说明','','<p class="note" style="margin:0">'+esc(pm.note)+'</p>');
  return g+'</div>'}
 /* ================= 社媒·口碑 ================= */
-function vSocial(){var g='<div class="sec" style="margin-top:4px">社媒</div><div class="grid">';
+function vPlatformRep(){
+ var r=D.reputation||{},mt=r.meituan||{},tb=r.taobao||{},w=r.weakest||{};
+ var delta=function(a,b,dp){if(!isNum(a)||!isNum(b))return '';var d=a-b;if(d===0)return '<span style="font-size:12px;color:#7A847B;margin-left:6px">持平</span>';return '<span style="font-size:12px;color:'+(d>0?'#2E8B57':'#D9573A')+';margin-left:6px">'+(d>0?'↑':'↓')+(dp?Math.abs(d).toFixed(1):Math.abs(d))+'</span>'};
+ var miss=function(){return '<span class="miss">未读到</span>'};
+ var tile=function(l,v,n,hi){return '<div class="tile"'+(hi?' style="background:#FBEDE8"':'')+'><div class="l">'+(hi?'<span class="pill r" style="font-size:10px;padding:0 6px;margin-right:4px">最弱</span>':'')+l+'</div><div class="v num" style="font-size:18px;color:'+(hi?'#B5543C':'#141A16')+'">'+v+'</div>'+(n?'<div class="note">'+n+'</div>':'')+'</div>'};
+ var stars=function(n){if(!isNum(n))return miss();var s='';for(var i=1;i<=5;i++)s+='<span style="color:'+(i<=n?'#F0B429':'#DDE2DA')+'">★</span>';return s};
+ var when=esc(r.updated||'11-30 东京 20:30');
+ var weakest=w.label||('淘宝闪购 '+(w.item||'包装')+' '+(isNum(w.score)?Number(w.score).toFixed(1):'')+(w.good_rate?' / 好评率 '+w.good_rate:''));
+ var g='<div class="sec" style="margin-top:4px">平台口碑</div><div class="grid">';
+ g+=card('c12','','最弱项',when,'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="pill r">最弱</span><b style="color:#B5543C;font-size:18px">'+esc(weakest)+'</b></div>');
+ var mtBody='<div class="tiles t3">'+
+  tile('店铺评分',isNum(mt.rating)?mt.rating.toFixed(1):miss())+
+  tile('今日店铺分',cnt(mt.shop_score),'昨日 '+(isNum(mt.shop_score_prev)?mt.shop_score_prev:miss())+delta(mt.shop_score,mt.shop_score_prev))+
+  tile('未读违规',isNum(mt.unread_violation)?mt.unread_violation+' 条':miss(),'内容未读到')+
+ '</div><div class="tiles t3" style="margin-top:10px">'+
+  tile('分项分',miss())+tile('评价数',miss())+tile('最新评价',miss())+
+ '</div><p class="note" style="margin:10px 0 0">'+esc(mt.note||'评价管理页空白，分项分 / 评价数 / 最新评价未读到。')+'</p>';
+ var tbBody='<div class="tiles t3">'+
+  tile('店铺分',cnt(tb.shop_score),delta(tb.shop_score,tb.shop_score_prev))+
+  tile('综合评分',isNum(tb.rating)?tb.rating.toFixed(1):miss(),(tb.rating_updated?'更新于 '+esc(tb.rating_updated):'')+delta(tb.rating,tb.rating_prev,1))+
+  tile('评价',isNum(tb.reviews)?tb.reviews+' 条':miss(),'默认列表，第 2 页未打开')+
+ '</div><div class="tiles t3" style="margin-top:10px">'+
+  tile('商品质量',isNum(tb.quality)?tb.quality.toFixed(1):miss())+
+  tile('服务体验',isNum(tb.service)?tb.service.toFixed(1):miss())+
+  tile('复购',isNum(tb.repurchase)?tb.repurchase.toFixed(1):miss(),tb.repurchase_30d?'近 30 天 '+esc(tb.repurchase_30d):'')+
+ '</div><div class="tiles t2" style="margin-top:10px">'+
+  tile('口味',isNum(tb.taste)?tb.taste.toFixed(1):miss(),tb.taste_good?'好评率 '+esc(tb.taste_good):'')+
+  tile('包装',isNum(tb.packaging)?tb.packaging.toFixed(1):miss(),tb.packaging_good?'好评率 '+esc(tb.packaging_good):'',true)+
+ '</div>';
+ var bads=(tb.bad_reviews||[]).map(function(x){
+  return '<div class="row" style="padding:8px 0;align-items:flex-start;border-bottom:1px solid #F1F3EE"><div style="min-width:48px;font-size:12px" class="num">'+esc(x.date)+'</div><div class="grow1"><div style="font-size:12.5px">'+stars(x.stars)+' '+esc(x.dish||'')+'</div><div class="note">'+esc(x.summary||'')+(x.status?' · '+esc(x.status):'')+'</div></div><div class="note" style="white-space:nowrap">'+(x.replied?'已回复'+(x.reply_date?' '+esc(x.reply_date):''):'<span class="miss">未回复</span>')+'</div></div>';
+ }).join('');
+ tbBody+=(bads?'<div class="lbl" style="margin:14px 0 2px">近期差评</div>'+bads:'')+'<p class="note" style="margin:10px 0 0">'+esc(tb.note||'')+'</p>';
+ g+=card('c6','',PI('mt')+' 美团外卖',when,mtBody)+card('c6','',PI('tb')+' 淘宝闪购',when,tbBody);
+ return g+'</div>';
+}
+function vSocial(){var g=vPlatformRep()+'<div class="sec">社媒</div><div class="grid">';
  var ph=function(k,name,tiles,how,tag){return card('c4','',PI(k)+' '+name,tag||'未接入','<div class="ph"><div class="tiles t2">'+tiles.map(function(t){return '<div><div class="lbl">'+t+'</div><div class="mid nc" style="margin-top:4px">未接入</div></div>'}).join('')+'</div><p class="note" style="margin:10px 0 0">'+how+'</p></div>')};
  var dy=D.social.douyin;
  var xh=D.social.xiaohongshu;

@@ -1579,14 +1579,57 @@
    "shop_score_prev": 96,
    "rating": 4.6,
    "reviews": null,
-   "note": "11-30 晚间首页店铺分 94（昨晚 96）；评分 4.6 为午间读数，晚间首页未再写明；评价数未读到；未读违规 1（内容未读到，晚间未重读）"
+   "note": "11-30 东京 20:30 读取：店铺评分 4.6（首页有下降箭头，上一档星级未写明）。今日店铺分 94（昨日 96，−2）。分项分、评价数、最新评价未读到（评价管理页空白，iframe 无内容）。未读违规 1 条，内容未读到（未点开，避免标已读）。",
+   "subs": null,
+   "latest": null,
+   "unread_violation": 1,
+   "unread_violation_content": null
   },
   "taobao": {
    "shop_score": 87,
    "shop_score_prev": 87,
-   "rating": null,
-   "reviews": null,
-   "note": "11-30 晚间店铺分 87（与 11-29、午间同）；评分、评价数未读到"
+   "rating": 4.6,
+   "reviews": 14,
+   "note": "11-30 东京 20:30 读取：店铺分 87 持平；综合评分 4.6（比昨日 +0.1，更新于 11-30 04:50）。评价共 14 条（默认列表，未设日期筛选；第 2 页 11–14 条未打开）。近 7 日仅 11-25 一条差评（已申诉成功）。",
+   "rating_prev": 4.5,
+   "rating_updated": "11-30 04:50",
+   "quality": 4.6,
+   "service": 5.0,
+   "taste": 4.5,
+   "taste_good": "90.9%",
+   "packaging": 4.3,
+   "packaging_good": "82%",
+   "repurchase": 4.3,
+   "repurchase_30d": "18.5%",
+   "reply_5min": "100%",
+   "food_safety": 5,
+   "service_neg": 5,
+   "bad_reviews": [
+    {
+     "date": "11-25",
+     "stars": 1,
+     "taste": 1,
+     "packaging": 1,
+     "dish": "炙烤芒果大虾Brunch碗",
+     "summary": "分量不足、缺餐具",
+     "text": "就是几只虾 一点菜叶子 根本不值这个价格 并且还没给我餐具",
+     "status": "申诉成功，不计入总分",
+     "replied": true,
+     "reply_date": "11-28"
+    },
+    {
+     "date": "10-31",
+     "stars": 1,
+     "taste": 1,
+     "packaging": 1,
+     "dish": "焦香三文鱼Brunch碗",
+     "summary": "骑手取错",
+     "text": "餐被别的骑手拿错，商家未告知",
+     "status": "已回复",
+     "replied": true,
+     "reply_date": "11-01"
+    }
+   ]
   },
   "dianping": {
    "name": "HerDeserve她她",
@@ -1626,7 +1669,15 @@
    "updated": "11-17 东京 14:30 读取",
    "note": "评价正文网页端不显示，未读到。"
   },
-  "note": "今日美团首页店铺分 94（比昨晚降 2 分，原因未读到）；评分 4.6 为午间读数，晚间未再写明；未读违规 1 内容未读到。淘宝店铺分 87。评价数尚未拉取。大众点评仍为 11-17 读数。"
+  "note": "11-30 东京 20:30 读取。美团店铺评分 4.6、今日店铺分 94（昨日 96，−2）；分项分、评价数、最新评价未读到（评价管理页空白）；未读违规 1 条内容未读到。淘宝闪购店铺分 87 持平、综合评分 4.6（+0.1），评价 14 条；最弱项为包装 4.3 / 好评率 82%。大众点评仍为 11-17 读数。",
+  "updated": "11-30 东京 20:30",
+  "weakest": {
+   "platform": "淘宝闪购",
+   "item": "包装",
+   "score": 4.3,
+   "good_rate": "82%",
+   "label": "淘宝闪购 包装 4.3 / 好评率 82%"
+  }
  },
  "social": {
   "xiaohongshu": {
@@ -3073,8 +3124,8 @@
  },
  "feedback": {
   "status": "ok",
-  "pending_text": "待拉取，今晚 19:30 更新",
-  "updated": "11-29 21:20（今日店休，无顾客订单，无新顾客反馈；合伙人试吃竞品的口味建议不算顾客反馈，记在待办）",
+  "pending_text": "评价管理页空白，分项分 / 评价数 / 最新评价未读到",
+  "updated": "11-30 东京 20:30",
   "items": [
    {
     "date": "11-28",
@@ -3197,6 +3248,19 @@
     "packaging": null
    },
    {
+    "date": "11-25",
+    "platform": "淘宝闪购",
+    "stars": 1,
+    "dish": "炙烤芒果大虾Brunch碗",
+    "text": "就是几只虾 一点菜叶子 根本不值这个价格 并且还没给我餐具",
+    "tag": "分量不足 / 缺餐具",
+    "status": "申诉成功，不计入总分",
+    "replied": true,
+    "reply_date": "11-28",
+    "taste": 1,
+    "packaging": 1
+   },
+   {
     "date": "11-24",
     "platform": "美团",
     "stars": null,
@@ -3243,6 +3307,32 @@
     "reply_date": null,
     "taste": null,
     "packaging": null
+   },
+   {
+    "date": "11-18",
+    "platform": "淘宝闪购",
+    "stars": 3,
+    "dish": "卡萨布兰卡·慢炖番茄北非蛋拌饭",
+    "text": "本来挺期待 结果底下都是米饭",
+    "tag": "米饭偏多",
+    "status": "申诉成功，不计总分",
+    "replied": true,
+    "reply_date": "11-23",
+    "taste": 3,
+    "packaging": 5
+   },
+   {
+    "date": "11-17",
+    "platform": "淘宝闪购",
+    "stars": 3,
+    "dish": "卡萨布兰卡·慢炖番茄北非蛋拌饭",
+    "text": "？？？？？",
+    "tag": "内容仅问号",
+    "status": "已拦截评价，不计总分",
+    "replied": true,
+    "reply_date": "11-18",
+    "taste": 3,
+    "packaging": 5
    },
    {
     "date": "11-03",
@@ -3294,34 +3384,37 @@
    }
   ],
   "counts": {
-   "total": 18,
+   "total": 21,
    "美团": 12,
-   "淘宝闪购": 6,
-   "bad": 1,
-   "mid": 0,
+   "淘宝闪购": 9,
+   "bad": 2,
+   "mid": 2,
    "unreplied": 1
   },
   "summary": {
    "美团": {
-    "rating": 4.3,
+    "rating": 4.6,
     "shop_points": 94,
-    "bad_30d": 1,
-    "bad_30d_delta": "+1",
+    "shop_points_prev": 96,
+    "bad_30d": null,
+    "bad_30d_delta": null,
     "bad_content": null,
-    "note": "近 30 日差评 1 条，内容未读到（评价页打不开）；11-11 申诉被驳回，评价和评分保留。"
+    "note": "11-30 东京 20:30：店铺评分 4.6，今日店铺分 94（昨日 96，−2）。分项分、评价数、最新评价、近 30 日差评内容均未读到（评价管理页空白）。未读违规 1 条，内容未读到。"
    },
    "淘宝闪购": {
     "rating": 4.6,
-    "quality": 4.7,
-    "service": 4.5,
+    "quality": 4.6,
+    "service": 5.0,
     "taste": 4.5,
     "taste_good_60d": "90.9%",
     "packaging": 4.3,
     "packaging_good_60d": "82%",
-    "repurchase_30d": "26.5%",
-    "reviews_60d": 11,
-    "reply_5min": "96.3%",
-    "note": "近 60 天 11 条评价（10-18 至 11-14）；平台不分好/中/差评。"
+    "repurchase": 4.3,
+    "repurchase_30d": "18.5%",
+    "reviews": 14,
+    "reviews_60d": null,
+    "reply_5min": "100%",
+    "note": "11-30 东京 20:30：店铺分 87 持平，综合评分 4.6（+0.1）。评价共 14 条（默认列表，未设日期筛选；第 2 页 11–14 条未打开）。包装 4.3 / 近 60 天好评率 82%，为本次分项最弱。复购分 4.3（近 30 天 18.5%，新店保护）。5 分钟回复率 100%。"
    }
   },
   "mt_pending": true
