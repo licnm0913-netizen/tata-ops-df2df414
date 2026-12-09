@@ -5044,23 +5044,23 @@
    "stored_amount": null,
    "zhouka_count": 2,
    "zhouka_amount": 240,
-   "yueka_count": 0,
-   "yueka_amount": 0,
+   "yueka_count": null,
+   "yueka_amount": null,
    "coupons_sent": null,
    "codes_redeemed": null,
    "prepaid_total": 240
   },
   "month": {
    "date": "2026-12",
-   "stored_count": null,
-   "stored_amount": null,
+   "stored_count": 1,
+   "stored_amount": 800,
    "zhouka_count": 2,
    "zhouka_amount": 240,
-   "yueka_count": 0,
-   "yueka_amount": 0,
+   "yueka_count": null,
+   "yueka_amount": null,
    "coupons_sent": null,
    "codes_redeemed": null,
-   "prepaid_total": 240
+   "prepaid_total": 1040
   },
   "records": [
    {
@@ -5068,6 +5068,12 @@
     "item": "周卡送礼 ×2",
     "amount": 240,
     "note": "云云代收转她她，被赠予人待补"
+   },
+   {
+    "date": "2026-12-07",
+    "item": "储值（Daisy）",
+    "amount": 800,
+    "note": "本金¥800，另赠¥88不计"
    }
   ]
  }
