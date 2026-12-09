@@ -62,6 +62,27 @@ main{padding:16px 28px 30px;max-width:1640px;margin:0 auto}
 .ch h3 .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--soft2);font-size:14px}
 .tag{font-size:11px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .note{font-size:11.5px;color:var(--muted);line-height:1.65}
+/* 小程序 · 储值与送礼 */
+.xg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.xg>div{padding:9px 8px;border-bottom:1px solid #F1F3EE;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.xg .xg-h{font-size:12.5px;color:var(--muted);font-weight:700;text-align:right;align-items:flex-end;border-bottom:1px solid #E8EBE3}
+.xg .xg-h span{font-size:11px;font-weight:600;color:#9AA39A}
+.xg .xg-lab{font-size:13.5px;font-weight:680;color:#2A332C;align-items:flex-start}
+.xg .xg-cell{text-align:right;align-items:flex-end;font-size:15px}
+.xg .xg-u{font-size:11px;color:var(--muted);font-weight:600}
+.xg .xg-sep{margin:0 5px;color:#C5CCC3}
+.xg .xg-tot{border-bottom:0;background:var(--soft);font-weight:800}
+.xg .xg-tot.xg-lab{border-radius:12px 0 0 12px;padding-left:10px}
+.xg .xg-sub{font-size:10.5px;color:#B5543C;font-weight:600;margin-top:2px;line-height:1.3}
+.xg-flag{font-size:11px;color:var(--muted);margin-top:6px;text-align:right}
+.xg-recs{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.xg-rec{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #F1F3EE}
+.xg-rec:last-child{border-bottom:0}
+.xg-rd{flex:none;width:40px;font-size:12px;color:var(--muted);font-weight:700;padding-top:2px}
+.xg-ri{flex:1;min-width:0;font-size:13.5px}
+.xg-ra{flex:none;font-weight:800;font-size:15px}
+@media(max-width:420px){.xg .xg-cell{font-size:13.5px}.xg>div{padding:8px 4px}}
+
 .miss{color:#B5543C;font-weight:650}.nc{color:#9AA39A;font-weight:650}
 .lbl{font-size:12px;color:var(--muted);font-weight:600}
 .hero-n{font-size:clamp(52px,5.2vw,78px);font-weight:850;letter-spacing:-2px;line-height:1}
@@ -182,6 +203,33 @@ function L(){return D.ledger||null}
 function lcat(M,name){var c=(M.categories||[]).filter(function(x){return x.name===name})[0];return c?c.amount:null}
 function md(s){return s?s.slice(5):''}
 
+/* 小程序 · 储值与送礼（预收款） */
+function xcxGiftCard(){
+ var X=D.xcx_gift||{},T=X.today||{},M=X.month||{};
+ function n(v,u){return isNum(v)?'<b class="num">'+int(v)+'</b><span class="xg-u"> '+u+'</span>':'<span class="miss">未读到</span>'}
+ function mo(v){return isNum(v)?'<b class="num">'+money(v,Math.abs(v%1)>0.001?2:0)+'</b>':'<span class="miss">未读到</span>'}
+ function pair(c,a,u){if(!isNum(c)&&!isNum(a))return '<span class="miss">未读到</span>';return '<span>'+n(c,u)+'<span class="xg-sep">/</span>'+mo(a)+'</span>'}
+ function hd(p,lbl){var d=String(p.date||''),sub=/^\d{4}-\d{2}-\d{2}$/.test(d)?d.slice(5):/^\d{4}-\d{2}$/.test(d)?parseInt(d.slice(5),10)+'月':'';
+  return '<div class="xg-h"><div>'+lbl+'</div>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</div>'}
+ var rows=[
+  ['储值',pair(T.stored_count,T.stored_amount,'笔'),pair(M.stored_count,M.stored_amount,'笔')],
+  ['送礼周卡',pair(T.zhouka_count,T.zhouka_amount,'张'),pair(M.zhouka_count,M.zhouka_amount,'张')],
+  ['送礼月卡',pair(T.yueka_count,T.yueka_amount,'张'),pair(M.yueka_count,M.yueka_amount,'张')],
+  ['送出餐券数',n(T.coupons_sent,'张'),n(M.coupons_sent,'张')],
+  ['兑换码已兑换数',n(T.codes_redeemed,'个'),n(M.codes_redeemed,'个')]];
+ var body='<div class="xg"><div class="xg-h"></div>'+hd(T,'今天')+hd(M,'本月');
+ rows.forEach(function(r){body+='<div class="xg-lab">'+r[0]+'</div><div class="xg-cell">'+r[1]+'</div><div class="xg-cell">'+r[2]+'</div>'});
+ function pre(p){return '<div>'+mo(p.prepaid_total)+'</div>'}
+ function missTxt(p,lbl){var miss=[];if(!isNum(p.stored_amount))miss.push('储值');if(!isNum(p.zhouka_amount))miss.push('送礼周卡');if(!isNum(p.yueka_amount))miss.push('送礼月卡');return miss.length&&isNum(p.prepaid_total)?lbl+'：'+miss.join('、')+'未读到，未计入':''}
+ var a=missTxt(T,'今天'),b=missTxt(M,'本月'),mt=[];
+ if(a&&b)mt=[a.split('：')[1]===b.split('：')[1]?'今天与本月：'+a.split('：')[1]:a+'；'+b];else if(a||b)mt=[a||b];
+ body+='<div class="xg-lab xg-tot">预收款合计<div class="xg-sub" style="color:var(--muted);font-weight:600">预收款，不计营收</div></div><div class="xg-cell xg-tot">'+pre(T)+'</div><div class="xg-cell xg-tot">'+pre(M)+'</div></div>';
+ if(mt.length)body+='<div class="xg-flag" style="color:#B5543C;font-weight:600">'+esc(mt.join('；'))+'</div>';
+ var recs=(X.records||[]).slice().sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''))}).slice(0,3);
+ body+='<div class="xg-recs"><div class="lbl">最近记录</div>'+(recs.length?recs.map(function(r){
+  return '<div class="xg-rec"><div class="xg-rd">'+esc(String(r.date||'').slice(5))+'</div><div class="xg-ri"><b>'+esc(r.item||'')+'</b>'+(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+'</div><div class="xg-ra">'+(r.amount==null?'<span class="miss" style="font-size:12px">未读到</span>':mo(r.amount))+'</div></div>'}).join(''):'<div class="note">暂无记录</div>')+'</div>'+(X.updated?'<div class="note" style="margin-top:6px;text-align:right">更新 '+esc(X.updated)+'</div>':'');
+ return card('c12','🎁','小程序 · 储值与送礼','预收款，不计营收',body);
+}
 /* ================= 总览 ================= */
 function vHome(){
  var t=D.periods.today,w=D.periods.week,m=D.periods.month,ord=t.mt.orders+t.tb.orders,g='<div class="grid home">',days=D.days,N=days.length;
@@ -209,6 +257,7 @@ function vHome(){
   '<div class="tiles t3" style="margin-top:2px;gap:6px">'+[['收入',l.month.income],['支出',l.month.expense],['利润',l.month.profit]].map(function(x,i){return '<div class="tile" style="padding:8px 9px"><div class="l">'+(i?x[0]:l.month.month.slice(5)+'月'+x[0])+'</div><div class="v num" style="font-size:13.5px'+(i===2?';color:'+(x[1]<0?'#B5543C':'#2E8B57'):'')+'">'+money(x[1],0)+'</div></div>'}).join('')+'</div>'+
   (l.missing_fixed.length?'<div class="note" style="margin-top:6px">'+l.missing_fixed.map(function(x){return x.label}).join('、')+'还没入账</div>':''))
   : card('c3','💼','财务快照','未导入','<div class="ph"><div class="nc">账本未导入</div></div>');
+ g+=xcxGiftCard();
  var os=D.old_store;
  if(os){var od=os.periods&&os.periods.today,om=os.periods&&os.periods.month,oord=od?od.mt.orders+od.tb.orders:null,omi=od?od.mt.income+od.tb.income:null,oM=om?om.mt.orders+om.tb.orders:null,oMI=om?om.mt.income+om.tb.income:null,og=od&&od.gross,ob=os.bounty;
   g+=card('c3','📦','旧店对照','截至 '+(os.last_day||'')+' · 不计入新店累计',
