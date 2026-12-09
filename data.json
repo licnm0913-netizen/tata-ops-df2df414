@@ -5154,43 +5154,61 @@
   }
  },
  "xcx_gift": {
-  "updated": "2026-12-09 东京 18:20",
+  "updated": "2026-12-09 21:40 东京（小程序后台登录已掉，今晚未能再核；数据来自线下台账+白天后台回读）",
   "today": {
    "date": "2026-12-09",
-   "stored_count": null,
-   "stored_amount": null,
+   "stored_count": 1,
+   "stored_amount": 200,
    "zhouka_count": 2,
    "zhouka_amount": 240,
    "yueka_count": null,
    "yueka_amount": null,
-   "coupons_sent": null,
+   "coupons_sent": 5,
    "codes_redeemed": null,
-   "prepaid_total": 240
+   "prepaid_total": 440
   },
   "month": {
    "date": "2026-12",
-   "stored_count": 1,
-   "stored_amount": 800,
+   "stored_count": 2,
+   "stored_amount": 1000,
    "zhouka_count": 2,
    "zhouka_amount": 240,
    "yueka_count": null,
    "yueka_amount": null,
-   "coupons_sent": null,
+   "coupons_sent": 11,
    "codes_redeemed": null,
-   "prepaid_total": 1040
+   "prepaid_total": 1240
   },
   "records": [
    {
     "date": "2026-12-09",
-    "item": "周卡送礼 ×2",
-    "amount": 240,
-    "note": "云云代收转她她，被赠予人待补"
+    "item": "周卡 15553116245",
+    "amount": 120,
+    "note": "已绑5张周卡餐券 济南19:07到账"
+   },
+   {
+    "date": "2026-12-09",
+    "item": "周卡 冉总 18853184536",
+    "amount": 120,
+    "note": "未注册，开卡后补5张券"
+   },
+   {
+    "date": "2026-12-09",
+    "item": "储值 甜甜(股东)",
+    "amount": 200,
+    "note": "系统赠送22+后台股东赠送666不计；余额888"
+   },
+   {
+    "date": "2026-12-09",
+    "item": "¥1测试兑换码",
+    "amount": null,
+    "note": "测试不计"
    },
    {
     "date": "2026-12-07",
-    "item": "储值（Daisy）",
+    "item": "储值 Daisy",
     "amount": 800,
-    "note": "本金¥800，另赠¥88不计"
+    "note": "本金800+赠送88；赠6张免配送券"
    }
   ]
  }
