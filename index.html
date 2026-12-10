@@ -196,7 +196,7 @@ function spark(vals,color,hi){var w=300,h=30,n=vals.length,mx=Math.max.apply(nul
  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+vals.map(function(v,i){var hh=v==null?2:Math.max(1.5,(v/mx)*(h-2));
  return '<rect class="grow" x="'+(i*bw+1)+'" y="'+(h-hh)+'" width="'+(bw-3)+'" height="'+hh+'" rx="2" fill="'+(v==null?'#DCE1D6':color)+'" opacity="'+(i===hi?1:.5)+'" style="transition-delay:'+(i*25)+'ms"/>'}).join('')+'</svg>'}
 function P(){return D.periods[S.period]}
-function sumP(k){var p=P(),a=S.plat!=='tb'?p.mt[k]:0,b=S.plat!=='mt'?p.tb[k]:0;return isNum(a)&&isNum(b)?a+b:null}
+function sumP(k){var p=P(),a=S.plat!=='tb'?p.mt[k]:0,b=S.plat!=='mt'?p.tb[k]:0,x=(S.plat==='all'&&p.xcx&&(k==='orders'||k==='income')&&isNum(p.xcx[k]))?p.xcx[k]:0;return isNum(a)&&isNum(b)?a+b+x:null}
 function platName(){return S.plat==='all'?'合计':S.plat==='mt'?'美团':'淘宝闪购'}
 function pick(o){return S.plat==='all'?o.all:S.plat==='mt'?o.mt:o.tb}
 function L(){return D.ledger||null}
@@ -232,21 +232,21 @@ function xcxGiftCard(){
 }
 /* ================= 总览 ================= */
 function vHome(){
- var t=D.periods.today,w=D.periods.week,m=D.periods.month,ord=t.mt.orders+t.tb.orders,g='<div class="grid home">',days=D.days,N=days.length;
- var bars=days.map(function(d){return d.mo+d.to}),mx=Math.max.apply(null,bars.concat([45])),H=46,W=560,bw=W/N,y41=H-41/mx*H;
+ var t=D.periods.today,w=D.periods.week,m=D.periods.month,xo_=(t.xcx&&isNum(t.xcx.orders))?t.xcx.orders:0,xi_=(t.xcx&&isNum(t.xcx.income))?t.xcx.income:0,ord=t.mt.orders+t.tb.orders+xo_,g='<div class="grid home">',days=D.days,N=days.length;
+ var bars=days.map(function(d){return d.mo+d.to+(d.xo||0)}),mx=Math.max.apply(null,bars.concat([60])),H=46,W=560,bw=W/N,y41=H-55/mx*H;
  var mini='<svg viewBox="0 0 '+W+' '+(H+14)+'" width="100%" style="display:block;margin-top:12px">'+
   '<line x1="0" x2="'+W+'" y1="'+y41+'" y2="'+y41+'" stroke="#2E8B57" stroke-dasharray="4 5"/>'+
-  bars.map(function(v,i){var h=Math.max(2,v/mx*H);return '<rect class="grow" x="'+(i*bw+4)+'" y="'+(H-h)+'" width="'+(bw-8)+'" height="'+h+'" rx="3" fill="'+(i===N-1?'#141A16':v>=41?'#8EE6A0':'#D4F04C')+'" style="transition-delay:'+(i*30)+'ms"/><text x="'+(i*bw+bw/2)+'" y="'+(H+12)+'" text-anchor="middle" font-size="9.5" fill="#9AA39A">'+days[i].date.slice(3)+'</text>'}).join('')+
-  '<text x="'+W+'" y="'+(y41-4)+'" text-anchor="end" font-size="10" fill="#2E8B57">保本线 41</text></svg>';
- g+=card('c6','🛵','今日外卖','美团 + 淘宝闪购',
+  bars.map(function(v,i){var h=Math.max(2,v/mx*H);return '<rect class="grow" x="'+(i*bw+4)+'" y="'+(H-h)+'" width="'+(bw-8)+'" height="'+h+'" rx="3" fill="'+(i===N-1?'#141A16':v>=55?'#8EE6A0':'#D4F04C')+'" style="transition-delay:'+(i*30)+'ms"/><text x="'+(i*bw+bw/2)+'" y="'+(H+12)+'" text-anchor="middle" font-size="9.5" fill="#9AA39A">'+days[i].date.slice(3)+'</text>'}).join('')+
+  '<text x="'+W+'" y="'+(y41-4)+'" text-anchor="end" font-size="10" fill="#2E8B57">保本线 55</text></svg>';
+ g+=card('c6','🛵','今日单量','美团 + 淘宝闪购 + 小程序/私域',
   '<div class="herosplit" style="display:flex;gap:18px;align-items:center;justify-content:space-between"><div style="min-width:0;flex:1">'+
   '<div class="lbl">有效单量</div><div style="display:flex;align-items:baseline;gap:8px;margin-top:4px"><span class="hero-n">'+cnt(ord)+'</span><span style="font-size:15px;color:var(--muted)">单</span>'+
-  '<span class="split" style="margin-left:10px"><span>'+PI('mt',1)+t.mt.orders+'</span><span>'+PI('tb',1)+t.tb.orders+'</span></span></div>'+
-  '<div class="tiles t3" style="margin-top:14px;min-width:340px"><div class="tile"><div class="l">实付 / 营业额</div><div class="v num">'+cnt(isNum(t.mt.gmv)&&isNum(t.tb.gmv)?t.mt.gmv+t.tb.gmv:null,'money')+'</div></div><div class="tile"><div class="l">到手</div><div class="v num">'+cnt(t.mt.income+t.tb.income,'money')+'</div></div><div class="tile"><div class="l">扣赏金投流后</div><div class="v num">'+cnt(t.after?t.after.all:null,'money','未汇总')+'</div></div></div>'+
-  '</div><div style="text-align:center;flex:none">'+ring(ord,41,'#141A16',132,'保本线 41 单')+'<div class="note" style="margin-top:-6px">当前 '+ord+' / 目标 41（'+(ord/41*100).toFixed(1)+'%），还差 <b style="color:#141A16">'+Math.max(0,41-ord)+'</b> 单</div></div></div>'+mini,
+  '<span class="split" style="margin-left:10px"><span>'+PI('mt',1)+t.mt.orders+'</span><span>'+PI('tb',1)+t.tb.orders+'</span><span>🛒小程序 '+(t.xcx&&isNum(t.xcx.orders)?t.xcx.orders:'<b class="miss">未核</b>')+'</span></span></div>'+
+  '<div class="tiles t3" style="margin-top:14px;min-width:340px"><div class="tile"><div class="l">实付 / 营业额</div><div class="v num">'+cnt(isNum(t.mt.gmv)&&isNum(t.tb.gmv)?t.mt.gmv+t.tb.gmv:null,'money')+'</div></div><div class="tile"><div class="l">到手</div><div class="v num">'+cnt(t.mt.income+t.tb.income+xi_,'money')+'</div></div><div class="tile"><div class="l">扣赏金投流后</div><div class="v num">'+cnt(t.after?t.after.all:null,'money','未汇总')+'</div></div></div>'+
+  '</div><div style="text-align:center;flex:none">'+ring(ord,55,'#141A16',132,'保本线 55 单')+'<div class="note" style="margin-top:-6px">当前 '+ord+' / 目标 55（'+(ord/55*100).toFixed(1)+'%），还差 <b style="color:#141A16">'+Math.max(0,55-ord)+'</b> 单</div></div></div>'+mini,
   'background:linear-gradient(135deg,#FFFFFF 0%,#FAFDEE 100%)');
  var mp=m.progress,wp=w.progress;
- g+=card('c3','📅','本月进度',(D.old_store?'新店 11-23 起 · ':'')+'41 单 × 天',
+ g+=card('c3','📅','本月进度',(D.old_store?'新店 11-23 起 · ':'')+'55 单 × 天',
   '<div class="lbl">本月有效单</div><div style="display:flex;align-items:baseline;gap:6px;margin:4px 0 10px"><span class="big">'+cnt(mp.done)+'</span><span class="note">/ '+int(mp.target)+' · '+(mp.done/mp.target*100).toFixed(1)+'%</span></div>'+hbar(mp.done/mp.target*100,'#141A16',10)+
   '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin:16px 0 6px"><span>本周</span><b class="num">'+wp.done+' / '+wp.target+'</b></div>'+hbar(wp.done/wp.target*100,'#8EE6A0',10)+
   '<div class="tiles t2" style="margin-top:16px"><div class="tile"><div class="l">本月实付</div><div class="v num" style="font-size:15px">'+show(isNum(m.mt.gmv)&&isNum(m.tb.gmv)?m.mt.gmv+m.tb.gmv:null,'money')+'</div></div><div class="tile"><div class="l">本月到手</div><div class="v num" style="font-size:15px">'+money(m.mt.income+m.tb.income)+'</div></div></div>');
@@ -285,15 +285,28 @@ function vHome(){
  g+=card('c12','🔔','待办提醒',al.length+' 条','<div class="alerts2">'+al.map(function(a){return '<div class="alert"><b class="d"></b><span>'+esc(a)+'</span></div>'}).join('')+'</div>');
  return g+'</div>';
 }
+
+/* 小程序 / 私域（第三块，计入合计） */
+function xcxCard(p){
+ var x=p.xcx;
+ if(!x)return card('c4','🛒','小程序 / 私域',p.label,'<div class="xg-flag" style="color:#B5543C;font-weight:700;font-size:16px">未核：该时段小程序订单未读到，合计暂只含美团+淘宝</div>');
+ function v(n,f){return isNum(n)?(f==='int'?int(n):money(n)):'<span class="miss">未读到</span>'}
+ var rows=[['订单',v(x.orders,'int')+' 单'],['主菜份数',v(x.main_dishes,'int')+' 份'],['订单金额（营收口径）',v(x.income)],['　其中微信实收',v(x.cash)],['　其中余额支付（预收款核销）',v(x.balance_paid)],['单品精确成本',v(x.cost)],['毛利（未扣配送费）',v(x.gross)+(isNum(x.gm)?'　'+x.gm.toFixed(2)+'%':'')]];
+ var h='<div style="font-size:13px;line-height:1.9">'+rows.map(function(r){return '<div style="display:flex;justify-content:space-between"><span>'+r[0]+'</span><b class="num">'+r[1]+'</b></div>'}).join('')+'</div>';
+ if(x.total_gross!=null)h+='<div style="border-top:1px solid var(--line);margin-top:8px;padding-top:0"></div><div style="display:flex;justify-content:space-between;font-size:13.5px;margin-top:8px"><span>三块合计毛利（扣赏金投流后）</span><b class="num">'+money(x.total_gross)+'</b></div>';
+ if(x.pending)h+='<div class="xg-flag" style="color:#B5543C;font-weight:600;margin-top:8px">待确认：'+esc(x.pending)+'</div>';
+ h+='<p class="note" style="margin:8px 0 0">'+esc(x.note||'')+'</p>';
+ return card('c4','🛒','小程序 / 私域','第三块 · 已计入合计',h);
+}
 /* ================= 经营 ================= */
 function vBiz(){
  var p=P(),n=D.days.length-1,mt=S.plat!=='tb',tb=S.plat!=='mt';
- var split=function(k,fmt){return '<div class="split">'+(mt?'<span>'+PI('mt',1)+show(p.mt[k],fmt)+'</span>':'')+(tb?'<span>'+PI('tb',1)+show(p.tb[k],fmt)+'</span>':'')+'</div>'};
+ var split=function(k,fmt){return '<div class="split">'+(mt?'<span>'+PI('mt',1)+show(p.mt[k],fmt)+'</span>':'')+(tb?'<span>'+PI('tb',1)+show(p.tb[k],fmt)+'</span>':'')+(S.plat==='all'&&p.xcx&&(k==='orders'||k==='income')?'<span>🛒小程序 '+(isNum(p.xcx[k])?show(p.xcx[k],fmt):'<b class="miss">未核</b>')+'</span>':'')+'</div>'};
  var exp=S.plat==='all'?p.expense_all:S.plat==='mt'?p.mt.expense:p.tb.expense,bty=S.plat==='tb'?0:p.bounty;
  var ads=S.plat==='mt'?p.ads.mt:S.plat==='tb'?p.ads.tb:(isNum(p.ads.mt)&&isNum(p.ads.tb)?p.ads.mt+p.ads.tb:null),aft=p.after?p.after[S.plat]:null,en=pick(p.expense_note);
- var kp=[['单量','#C4DD3A',cnt(sumP('orders')),split('orders'),D.chip_notes.orders,D.days.map(function(d){return (mt?d.mo:0)+(tb?d.to:0)})],
+ var kp=[['单量','#C4DD3A',cnt(sumP('orders')),split('orders'),D.chip_notes.orders,D.days.map(function(d){return (mt?d.mo:0)+(tb?d.to:0)+(S.plat==='all'?(d.xo||0):0)})],
   ['实付 / 营业额','#FF8A65',cnt(sumP('gmv'),'money'),split('gmv','money'),tb?D.chip_notes.gmv_tb:D.chip_notes.gmv_mt,D.days.map(function(d){return mt&&d.mg==null?null:(mt?d.mg:0)+(tb?(d.tg||0):0)})],
-  ['到手','#5FCB7A',cnt(sumP('income'),'money'),split('income','money'),D.chip_notes.income,D.days.map(function(d){return (mt?d.mi:0)+(tb?d.ti:0)})],
+  ['到手','#5FCB7A',cnt(sumP('income'),'money'),split('income','money'),D.chip_notes.income,D.days.map(function(d){return (mt?d.mi:0)+(tb?d.ti:0)+(S.plat==='all'?(d.xi||0):0)})],
   ['支出','#6FB4F2',cnt(exp,'money'),split('expense','money'),'优惠+佣金+配送补贴+配送费',D.days.map(function(d){return d.exp?(S.plat==='all'?d.exp.all:S.plat==='mt'?d.exp.mt:d.exp.tb):null})],
   ['赏金（单列）','#A88CFF',cnt(bty,'money','未汇总'),'<div class="split">'+(S.plat==='tb'?'淘宝无赏金':PI('mt',1)+'赏金联盟')+'</div>',S.period==='today'?(isNum(D.bounty.share_of_mt_income)?'占美团到手 '+D.bounty.share_of_mt_income.toFixed(1)+'%，扣一次':(D.bounty.orders?'赏金 '+D.bounty.orders+' 单，金额未读到':'今日无赏金单')):p.after?p.after.note:'本月赏金未逐日汇总',null],
   ['扣赏金和投流后','#141A16',cnt(aft,'money','未汇总'),'<div class="split">投流 '+(isNum(ads)?money(ads):'<span class="miss">未汇总</span>')+'</div>',p.after?p.after.note:'本月赏金、投流未逐日汇总',null]];
@@ -302,9 +315,10 @@ function vBiz(){
  g+=card('c8','📈','趋势',platName(),'<div class="ch" style="margin-top:-6px"><span class="note">'+esc(D.trend_note)+'</span><div class="seg"><button data-m="orders" class="'+(S.metric==='orders'?'on':'')+'">单量</button><button data-m="income" class="'+(S.metric==='income'?'on':'')+'">到手</button></div></div><div class="trend">'+trendSVG()+'</div><div class="split" id="tip" style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px"></div>');
  var pr=p.progress,pp=pr.done/pr.target*100;
  g+=card('c4','🎯','当标','全店目标 · '+platName(),'<div style="display:flex;justify-content:space-around">'+ring(sumP('orders'),p.target_orders,'#C4DD3A',150,p.label+'单量',int(sumP('orders'))+' / '+int(p.target_orders))+ring(sumP('gmv'),p.target_sales,'#FF8A65',150,p.label+'销售额',(isNum(sumP('gmv'))?fmtv(sumP('gmv'),'money0'):'未读到')+' / '+money(p.target_sales,0))+'</div>'+
-  '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin:10px 0 6px"><span>'+(S.period==='today'?'当标率（保本线 41/天）':'应进度（41×天）')+'</span><b class="num">'+pr.done+' / '+pr.target+'（'+pp.toFixed(1)+'%）</b></div>'+hbar(pp,'#2E8B57',10));
+  '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin:10px 0 6px"><span>'+(S.period==='today'?'当标率（保本线 55/天）':'应进度（55×天）')+'</span><b class="num">'+pr.done+' / '+pr.target+'（'+pp.toFixed(1)+'%）</b></div>'+hbar(pp,'#2E8B57',10)+(pr.alt_note?'<div class="note" style="margin-top:6px">'+esc(pr.alt_note)+'</div>':''));
  g+=card('c4','🔻','今日漏斗',platName(),funnel());
  g+=card('c4','⚖️','平台对比',p.label,platTable());
+ g+=xcxCard(p);
  g+=card('c4','💹','毛利与称呼','今日',marginBox());
  g+=card('c12','📝','口径说明',p.label,'<p class="note" style="margin:0 0 8px">'+esc(p.note)+'</p><p class="note" style="margin:0 0 8px">'+esc(D.period_tail)+'</p><p class="note" style="margin:0">支出：'+esc(en)+'</p>');
  return k+g+'</div>';
@@ -313,11 +327,11 @@ function trendSVG(){
  var mt=S.plat!=='tb',tb=S.plat!=='mt',M=S.metric,days=D.days,N=days.length;
  var va=function(d){return M==='orders'?d.mo:d.mi},vb=function(d){return M==='orders'?d.to:d.ti};
  var tot=days.map(function(d){return (mt?va(d):0)+(tb?vb(d):0)});
- var mx=Math.max.apply(null,tot.concat([M==='orders'?41:100])),ceil=M==='orders'?Math.ceil(mx*1.12/10)*10:Math.ceil(mx*1.12/500)*500;
+ var mx=Math.max.apply(null,tot.concat([M==='orders'?55:100])),ceil=M==='orders'?Math.ceil(mx*1.12/10)*10:Math.ceil(mx*1.12/500)*500;
  var W=760,H=290,Lp=46,R=12,T=14,B=34,cw=(W-Lp-R)/N,y=function(v){return T+(H-T-B)*(1-v/ceil)},hov=S.hover==null?N-1:S.hover;
  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">';
  for(var i=0;i<=5;i++){var v=ceil*i/5;s+='<line x1="'+Lp+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#EEF1E8"/><text x="'+(Lp-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#9AA39A">'+int(v)+'</text>'}
- if(M==='orders')s+='<line x1="'+Lp+'" x2="'+(W-R)+'" y1="'+y(41)+'" y2="'+y(41)+'" stroke="#2E8B57" stroke-dasharray="5 6"/><text x="'+(W-R)+'" y="'+(y(41)-6)+'" text-anchor="end" font-size="11" fill="#2E8B57">保本线 41</text>';
+ if(M==='orders')s+='<line x1="'+Lp+'" x2="'+(W-R)+'" y1="'+y(55)+'" y2="'+y(55)+'" stroke="#2E8B57" stroke-dasharray="5 6"/><text x="'+(W-R)+'" y="'+(y(55)-6)+'" text-anchor="end" font-size="11" fill="#2E8B57">保本线 55</text>';
  var both=mt&&tb,bw=Math.min(18,(cw-8)/(both?2:1));
  days.forEach(function(d,i){var cx=Lp+cw*i+cw/2,hi=hov===i,a=va(d),b=vb(d);
   if(mt)s+='<rect class="grow" x="'+(both?cx-bw-1:cx-bw/2)+'" y="'+y(a)+'" width="'+bw+'" height="'+(y(0)-y(a))+'" rx="4" fill="#FFC300" opacity="'+(hi?1:.7)+'" style="transition-delay:'+(i*35)+'ms"/>';
