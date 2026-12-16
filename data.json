@@ -3950,8 +3950,60 @@
   "feedback": {
     "status": "ok",
     "pending_text": "12-14 晚间：美团 IM #33 疑似头发卫生投诉、#31 部分退款差价质疑、#44 缺菜替换；美团 #5、#18 取消；闪购 #3/#4/#10 出餐超时（准时率 45%）。美团顾客评价页灰屏未核；淘宝闪购未回复评价 0、IM 暂无会话；小程序晚间未核；私域、群反馈未核（Mac 锁屏）",
-    "updated": "2026-12-15 晚间（东京约 20:50）",
+    "updated": "2026-12-16 上午（东京约 10:45，微信群巡看）",
     "items": [
+      {
+        "date": "12-15",
+        "platform": "群反馈",
+        "stars": null,
+        "taste": null,
+        "packaging": null,
+        "dish": "顾客好评（木木汐）",
+        "text": "12-15 15:19 云云转发顾客「木木汐」聊天记录（3 张图 +「撑着了…」），车总回「看来味道不错」。",
+        "tag": "好评",
+        "status": "已记录",
+        "replied": false,
+        "reply_date": null
+      },
+      {
+        "date": "12-15",
+        "platform": "群反馈",
+        "stars": null,
+        "taste": null,
+        "packaging": null,
+        "dish": "北非蛋",
+        "text": "12-15 15:25 车总要求北非蛋酱料调少点；15:43 珊珊：下次出餐试，现在已是一勺。",
+        "tag": "出品调整",
+        "status": "待执行",
+        "replied": false,
+        "reply_date": null
+      },
+      {
+        "date": "12-15",
+        "platform": "群反馈",
+        "stars": null,
+        "taste": null,
+        "packaging": null,
+        "dish": "顾客好评（车总转发）",
+        "text": "12-15 21:04 车总发顾客微信截图（饭图，顾客说「很不错👍」等，小图细节看不清），并讲差评影响口碑与曝光。",
+        "tag": "好评",
+        "status": "已记录",
+        "replied": false,
+        "reply_date": null
+      },
+      {
+        "date": "12-14",
+        "platform": "私域",
+        "stars": null,
+        "taste": null,
+        "packaging": null,
+        "dish": "团餐咨询",
+        "text": "12-14 21:24 云云：有顾客咨询团餐（留了电话），问门店微信谁在登、加一下；21:29 云云说回家就登。是否已加上、报价未见后续。",
+        "tag": "团餐线索",
+        "status": "待跟进",
+        "replied": false,
+        "reply_date": null
+      },
       {
         "date": "12-15",
         "platform": "美团",
