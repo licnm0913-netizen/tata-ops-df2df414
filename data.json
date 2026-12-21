@@ -3560,71 +3560,72 @@
      "label": "房租",
      "amount": 3000.0
     }
-   ]
+   ],
+   "wage_note": "11 月工资实发 ¥9,235.00（孟珊珊 2,291.67、吴文佳 3,700.00、陈祥竹 3,243.33）已录入记账本第 354–356 行，按「月中发上月工资」记入 12 月；三行日期已改为 2026-12-17、付款方式改为「公司账户」，备注「月中发上月工资（公户银行卡）」。银行卡 12-17 东京 11:26（济南 10:26）余额 ¥14,993.98 为发放前，发完预计 ¥5,758.98。"
   },
   "prev_month": {
    "month": "2026-11",
    "income": 10932.42,
    "gmv": 29572.05,
    "orders": 610,
-   "expense": 25669.99,
-   "profit": -14737.57,
-   "margin": -134.81,
+   "expense": 30369.98,
+   "profit": -19437.56,
+   "margin": -177.8,
    "categories": [
     {
      "name": "食材进货",
-     "amount": 9732.62,
+     "amount": 9796.12,
      "budget": null,
-     "share": 37.91
+     "share": 32.26
     },
     {
      "name": "包材耗材",
      "amount": 489.46,
      "budget": null,
-     "share": 1.91
+     "share": 1.61
     },
     {
      "name": "营销推广",
      "amount": 1660.0,
      "budget": 3000.0,
-     "share": 6.47
+     "share": 5.47
     },
     {
      "name": "水电燃气",
      "amount": 1000.0,
      "budget": null,
-     "share": 3.9
+     "share": 3.29
     },
     {
      "name": "日常杂费",
      "amount": 575.4,
      "budget": null,
-     "share": 2.24
+     "share": 1.89
     },
     {
      "name": "设备工具",
      "amount": 4564.0,
      "budget": null,
-     "share": 17.78
+     "share": 15.03
     },
     {
      "name": "证照行政",
      "amount": 50.0,
      "budget": null,
-     "share": 0.19
+     "share": 0.16
     },
     {
      "name": "房租物业",
      "amount": 3000.0,
      "budget": 3000.0,
-     "share": 11.69,
+     "share": 9.88,
      "amortized": 3000.0
     },
     {
      "name": "人工工资",
-     "amount": 4598.51,
+     "amount": 9235.0,
      "budget": 13000.0,
-     "share": 17.91
+     "share": 30.41
     },
     {
      "name": "其他",
@@ -3669,15 +3670,16 @@
    ],
    "income_last_date": "11-30",
    "expense_last_date": "11-30",
-   "book_expense": 22669.99,
-   "book_profit": -11737.57,
+   "book_expense": 27369.98,
+   "book_profit": -16437.56,
    "amortized": [
     {
      "name": "房租物业",
      "label": "房租",
      "amount": 3000.0
     }
-   ]
+   ],
+   "wage_note": "11月人工按11月工资表实发 ¥9,235.00。账上11-16陈祥竹 ¥1,466.26 与 11-18吴文佳 ¥3,132.25 合计 ¥4,598.51 是10月工资，已从11月支出拿掉，避免重复。"
   },
   "missing_fixed": [],
   "receivable": {
