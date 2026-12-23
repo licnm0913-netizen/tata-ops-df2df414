@@ -4897,6 +4897,44 @@
    "gap_cash_plus_tb_available": -1186.76,
    "surplus_if_all_received": 982.6,
    "note": "手里现金 ¥5,595.80（12-20 晚）；平台未提现 ¥8,467.92；总欠款 ¥13,081.12。只用手里现金缺 ¥7,485.32；加淘宝可提现 ¥6,298.56 后缺 ¥1,186.76；平台的钱全部到账后余 ¥982.60。"
+  },
+  "morning_1223": {
+   "as_of": "2026-12-23 东京 10:02 导出 xlsx",
+   "checked_day": "2026-12-22",
+   "source": "/workspace/tata/ledger1223_am/ledger.xlsx",
+   "wps_last_modified": "2026-12-21 11:19",
+   "same_as_eve_1222_export": true,
+   "sha256": "dc06b2de89de5ba724dc6cd6694f169cd1ab5e33b71b00fb0dbb2aa0c33d46e2",
+   "yesterday_new_expense": "12-22 记账页无新行；支出仍记到 12-20",
+   "income_as_of": "2026-12-19",
+   "payables": 8227.4,
+   "payables_by_supplier": {
+    "老刘": 3937.1,
+    "老牛": 2981.0,
+    "pucibo": 679.5,
+    "水果": 629.8
+   },
+   "reimburse_staff": 2987.72,
+   "reimburse_shanshan": 2348.18,
+   "reimburse_wuwenjia": 639.54,
+   "reimburse_chezong": 1866.0,
+   "reimburse_sheet": 4853.72,
+   "receivable_sheet": 2798.4,
+   "total_debt_incl_laoche": 13081.12,
+   "finance_group_files": "finance_20261222.md 与 finance_20261223.md 不存在，财务流水群未读到",
+   "bank_wechat_latest_reported": "银行卡 ¥5,443.26 + 微信 ¥152.54 = ¥5,595.80（12-20 晚，之后无新余额文件）",
+   "tb_read_1223_morning": {
+    "available": 6298.56,
+    "pending_1221": 528.4,
+    "pending_1222": 238.27,
+    "settled_1219": 196.03,
+    "settled_1219_into_balance": "12-22",
+    "withdrawals_1217_1223": "无"
+   },
+   "mt_finance_morning": "Fork-2 登录页，待 Fork-10 核实",
+   "firepos_morning": "Fork-2 登录页，待 Fork-10 核实",
+   "wps_written": false,
+   "income_not_entered": "收入页仍停在 12-19；12-20 至 12-22 未写入 WPS"
   }
  },
  "feedback": {
