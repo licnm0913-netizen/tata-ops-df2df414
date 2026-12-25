@@ -5198,7 +5198,7 @@
     "morning_1225": {
       "as_of": "2026-12-25 东京上午",
       "checked_day": "2026-12-24",
-      "source": "/workspace/tata/ledger1225_am/after_title.xlsx",
+      "source": "/workspace/tata/ledger1225_am/after_xcx.xlsx",
       "wps_before": "线上最后修改 2026-12-24 14:58，与 ledger1224_fill/after_final.xlsx 相同",
       "yesterday_new_expense": "记账页没有 12-24 的支出行。finance_20261224.md 与 finance_20261225.md 不存在。12-24 14:40 巡看时财务流水群最后一条仍是 12-23 22:55；12-24 晚间 Mac 锁屏未读，今早 Mac 离线，之后群明细未读到，未补录支出。",
       "income_entered": [
@@ -5221,6 +5221,16 @@
           "net": 338.88,
           "status": "未到账",
           "expect": "2026-12-27"
+        },
+        {
+          "row": 154,
+          "date": "2026-12-24",
+          "platform": "小程序",
+          "orders": 5,
+          "gmv": 73,
+          "net": 73,
+          "status": "未到账",
+          "note": "微信直付49.00+周卡核销1张24.00"
         }
       ],
       "income_corrected": [
@@ -5239,7 +5249,7 @@
           "to": 539.91
         }
       ],
-      "miniapp_1224": "未读到。FIREPOS 在 Fork-10 为登录页，Fork-2 和 Fork-3 没有已登录的小程序。",
+      "miniapp_1224": "已读齐并补录。12-24 有效 5 单，21:07 之后无新单、无取消退款。#5 17:13 张（7117）余额 ¥59.58 仍显示配送中。微信直付 ¥49.00，周卡核销 1 张按 ¥24.00，记账收入 ¥73.00。宇 12:51 购她她餐卡 ¥120 挂预收款。真实储值 0。提现记录暂无数据，后台没有可提现余额入口。会员剩余余额 ¥11,745.72。",
       "payables": 8227.4,
       "reimburse_staff": 2987.72,
       "cash_in_hand": {
@@ -5259,10 +5269,22 @@
           539.91,
           338.88
         ],
-        "firepos": "未读到"
+        "firepos": "可提现余额后台无入口；提现记录暂无数据。会员剩余余额 ¥11,745.72 不是门店可提现余额。"
       },
       "receivable_ledger": 7215.01,
-      "checks": []
+      "checks": [],
+      "card_prepaid": [
+        {
+          "date": "2026-12-23",
+          "who": "haru",
+          "amount": 120
+        },
+        {
+          "date": "2026-12-24",
+          "who": "宇",
+          "amount": 120
+        }
+      ]
     }
   },
   "feedback": {
