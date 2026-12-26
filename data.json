@@ -3923,23 +3923,23 @@
   "note": "大拙 11-17 确认：在售菜一律用这张表（配方没大改）；Brunch 碗统一按全套计；双拼、四件套按分量估；加料按配料单价折算（不另加包装）。不用平均成本。 12-02 起六个风味碗用 costs_flavor_1202.json 单份成本（已含包装 2.69），不再加包装 ¥3.07。"
  },
  "ledger": {
-  "source": "ledger1226_am/after.xlsx",
-  "file_mtime": "2026-12-26 10:45",
+  "source": "ledger1226_am/after_xcx.xlsx",
+  "file_mtime": "2026-12-26 11:00",
   "as_of": "2026-12-23",
   "income_as_of": "2026-12-25",
   "aging_as_of": "2026-12-26",
   "records": {
    "expense": 376,
-   "income": 151
+   "income": 152
   },
   "month": {
    "month": "2026-12",
-   "income": 31604.63,
-   "gmv": 63703.82,
-   "orders": 1213,
+   "income": 31721.58,
+   "gmv": 63820.77,
+   "orders": 1217,
    "expense": 34719.62,
-   "profit": -3114.99,
-   "margin": -9.86,
+   "profit": -2998.04,
+   "margin": -9.45,
    "categories": [
     {
      "name": "食材进货",
@@ -4030,10 +4030,10 @@
     },
     {
      "name": "小程序",
-     "orders": 26,
-     "gmv": 9020.9,
-     "net": 9020.73,
-     "unpaid": 224.9,
+     "orders": 30,
+     "gmv": 9137.85,
+     "net": 9137.68,
+     "unpaid": 341.85,
      "take_rate": 0.0
     },
     {
@@ -4048,7 +4048,7 @@
    "income_last_date": "12-25",
    "expense_last_date": "12-23",
    "book_expense": 31719.62,
-   "book_profit": -114.99,
+   "book_profit": 1.96,
    "amortized": [
     {
      "name": "房租物业",
@@ -4176,8 +4176,8 @@
   },
   "missing_fixed": [],
   "receivable": {
-   "total": 8580.68,
-   "count": 21,
+   "total": 8697.63,
+   "count": 22,
    "by_platform": [
     {
      "name": "美团外卖",
@@ -4189,7 +4189,7 @@
     },
     {
      "name": "小程序",
-     "amount": 224.9
+     "amount": 341.85
     }
    ],
    "earliest": "12-04"
@@ -5265,7 +5265,7 @@
   "morning_1226": {
    "as_of": "2026-12-26 东京上午",
    "checked_day": "2026-12-25",
-   "source": "/workspace/tata/ledger1226_am/after.xlsx",
+   "source": "/workspace/tata/ledger1226_am/after_xcx.xlsx",
    "wps_before": "线上导出与 12-25 10:46 after_xcx.xlsx 字节相同，12-25 支出未入账",
    "finance_group": "finance_20261225.md 与 finance_20261226.md 不存在，财务流水群未读到",
    "yesterday_new_expense": "记账页没有 12-24、12-25 支出行；财务流水群未读到，未补录",
@@ -5289,9 +5289,19 @@
      "net": 310.52,
      "status": "未到账",
      "expect": "2026-12-28"
+    },
+    {
+     "row": 157,
+     "date": "2026-12-25",
+     "platform": "小程序",
+     "orders": 4,
+     "gmv": 116.95,
+     "net": 116.95,
+     "status": "未到账",
+     "note": "微信直付97.00+月卡核销1张19.95；订单实付109.00"
     }
    ],
-   "miniapp_1225": "今早 Fork-10 的 FIREPOS 是登录页，小程序 12-25 收入未读到，未入账。昨晚 21:00 读数：有效 4 单，微信直付 ¥109.00，月卡餐券核销 1 张，每张确认金额未读到，储值 0，周卡月卡购买 0。",
+   "miniapp_1225": "12-26 上午已读到。有效 4 单，全部微信，订单实付 ¥109.00。#2 李核销 1 张月卡餐券，按月卡 ¥399÷20 确认 ¥19.95，记账营收 ¥116.95。储值 0，余额支付 0，周卡月卡购买 0，提现 0。小程序未提现余额后台未显示。4 单仍未完结，无取消退款。",
    "payables": 8227.4,
    "reimburse_staff": 2987.72,
    "chezong_advance": 1866,
@@ -5319,7 +5329,7 @@
     "tb_withdrawals": "近几天流水无提现",
     "known_total": 10041.65
    },
-   "receivable_ledger": 8580.68,
+   "receivable_ledger": 8697.63,
    "checks": []
   }
  },
