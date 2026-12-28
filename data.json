@@ -3974,23 +3974,23 @@
     "note": "大拙 11-17 确认：在售菜一律用这张表（配方没大改）；Brunch 碗统一按全套计；双拼、四件套按分量估；加料按配料单价折算（不另加包装）。不用平均成本。 12-02 起六个风味碗用 costs_flavor_1202.json 单份成本（已含包装 2.69），不再加包装 ¥3.07。"
   },
   "ledger": {
-    "source": "ledger1227_am/after_xcx_online.xlsx",
+    "source": "ledger1228_am/after_write.xlsx",
     "file_mtime": "2026-12-27 10:37",
     "as_of": "2026-12-23",
-    "income_as_of": "2026-12-26",
+    "income_as_of": "2026-12-27",
     "aging_as_of": "2026-12-27",
     "records": {
       "expense": 376,
-      "income": 155
+      "income": 156
     },
     "month": {
       "month": "2026-12",
-      "income": 32603.52,
-      "gmv": 65364.31,
-      "orders": 1259,
+      "income": 37267.52,
+      "gmv": 70028.31,
+      "orders": 1266,
       "expense": 34719.62,
-      "profit": -2116.1,
-      "margin": -6.73,
+      "profit": 2547.9,
+      "margin": 6.84,
       "categories": [
         {
           "name": "食材进货",
@@ -4081,9 +4081,9 @@
         },
         {
           "name": "小程序",
-          "orders": 34,
-          "gmv": 9211.75,
-          "net": 9211.58,
+          "orders": 37,
+          "gmv": 13875.75,
+          "net": 13875.58,
           "unpaid": 415.75,
           "take_rate": 0.0
         },
@@ -4096,10 +4096,10 @@
           "take_rate": 0.0
         }
       ],
-      "income_last_date": "12-26",
+      "income_last_date": "12-27",
       "expense_last_date": "12-23",
       "book_expense": 31719.62,
-      "book_profit": 883.9,
+      "book_profit": 5547.9,
       "amortized": [
         {
           "name": "房租物业",
@@ -5455,18 +5455,34 @@
     "morning_1228": {
       "as_of": "2026-12-28 东京上午",
       "checked_day": "2026-12-27",
-      "source": "/workspace/tata/ledger1228_am/ledger.xlsx",
-      "wps_before": "线上导出与 12-27 10:37 after_xcx_online.xlsx 字节相同",
-      "finance_group": "finance_20261227.md 与 finance_20261228.md 不存在，财务流水群未读到",
-      "yesterday_new_expense": "记账页没有 12-24 至 12-27 支出行；财务流水群未读到，未补录",
+      "source": "/workspace/tata/ledger1228_am/after_write.xlsx",
+      "finance_group": "财务流水群未读到，未补录支出",
+      "yesterday_new_expense": "记账页支出仍只记到 12-23",
       "income_1227": {
-        "meituan": "0 单，账单 ¥0.00，未结算，预计 2026-12-30 入账",
+        "meituan": "0 单，账单 ¥0.00",
         "taobao": "0 单，¥0.00",
-        "miniapp": "未读到，FIREPOS 登录页"
+        "miniapp_orders": 0,
+        "stored_value": 4664.0,
+        "stored_value_gift": 528.0,
+        "monthly_card_purchase": 399.0,
+        "monthly_card_note": "购卡挂预收款，不计收入"
       },
+      "income_entered": [
+        {
+          "row": 161,
+          "date": "2026-12-27",
+          "platform": "小程序",
+          "orders": 3,
+          "gmv": 4664,
+          "net": 4664,
+          "status": "已到账",
+          "note": "会员储值（李想888、cc1888、黄1888）"
+        }
+      ],
       "payables": 8227.4,
       "reimburse_staff": 2987.72,
       "chezong_advance": 1866,
+      "debt_total": 13081.12,
       "cash_in_hand": {
         "bank": 5443.26,
         "wechat": 152.54,
@@ -5476,18 +5492,14 @@
       "platform_now": {
         "mt_withdrawable": "未读到，账户页灰屏",
         "mt_1225_into_balance": 982.15,
-        "mt_unsettled": {
-          "12-26": 671.09,
-          "12-27": 0.0
-        },
+        "mt_unsettled_1226": 671.09,
         "tb_available": 8230.54,
-        "tb_pending": {
-          "12-26": 136.95
-        },
-        "tb_withdrawals": "12-22 至 12-28 无提现",
-        "firepos": "登录页，未读到"
+        "tb_pending_1226": 136.95,
+        "known_confirmed": 9038.58,
+        "known_if_mt_1225_still_in_balance": 10020.73,
+        "firepos": "提现记录为空，可提现余额未显示；会员剩余余额 16827.37 是预收款"
       },
-      "status": "partial_waiting_firepos"
+      "status": "complete"
     }
   },
   "feedback": {
@@ -7856,14 +7868,14 @@
   },
   "stored_value": {
     "label": "小程序储值（预收款，不计营收）",
-    "as_of": "2026-12-26 东京约 21:00",
+    "as_of": "2026-12-28 东京上午",
     "today": {
-      "recharge": 0,
-      "consume": 110.35,
+      "recharge": 4664.0,
+      "consume": 0,
       "gift_consume": null
     },
-    "balance": 11635.37,
-    "balance_note": "累计真实储值 ¥8,688 + 赠送 ¥946，10 人；余额含后台手工加的部分",
+    "balance": 16827.37,
+    "balance_note": "累计储值 ¥13,352.00，赠送 ¥1,474.00，13 人；余额含赠送和后台手工加的部分，不是门店可提现余额",
     "prev_day": {
       "date": "12-07",
       "recharge_principal": 800,
@@ -7878,7 +7890,7 @@
       "d1208": 0,
       "note": "小程序外卖营业额 12-07、12-08 均 ¥0（各 1 单无效已退款：12-07 ¥33.00、12-08 ¥54.00）"
     },
-    "today_note": "12-26 今日储值 0，余额消耗 ¥110.35；平台剩余余额 ¥11,635.37。小程序 4 单实付 ¥144.35（微信 ¥34.00 + 余额 ¥110.35）；记账营收 ¥39.90。送礼未读到。"
+    "today_note": "12-27 周日餐食订单 0。储值 3 笔共 ¥4,664.00（李想 888、cc 1888、黄 1888），赠送 ¥528。月卡购买 1 张 ¥399，挂预收款。平台剩余余额 ¥16,827.37。"
   },
   "xcx_gift": {
     "updated": "2026-12-26 东京约 21:00 · FIREPOS：今日 4 单实付 ¥144.35（微信 ¥34.00 + 余额 ¥110.35），真实储值 0，余额消耗 ¥110.35；会员总余额 ¥11,635.37。送礼未读到。",
