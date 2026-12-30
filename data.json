@@ -4023,23 +4023,23 @@
     "note": "大拙 11-17 确认：在售菜一律用这张表（配方没大改）；Brunch 碗统一按全套计；双拼、四件套按分量估；加料按配料单价折算（不另加包装）。不用平均成本。 12-02 起六个风味碗用 costs_flavor_1202.json 单份成本（已含包装 2.69），不再加包装 ¥3.07。"
   },
   "ledger": {
-    "source": "after_mt_tb.xlsx",
-    "file_mtime": "2026-12-30 10:16",
+    "source": "after_write.xlsx",
+    "file_mtime": "2026-12-30 10:24",
     "as_of": "2026-12-29",
     "income_as_of": "2026-12-29",
     "aging_as_of": "2026-12-30",
     "records": {
       "expense": 386,
-      "income": 161
+      "income": 162
     },
     "month": {
       "month": "2026-12",
-      "income": 39842.63,
-      "gmv": 75142.24,
-      "orders": 1398,
+      "income": 40087.23,
+      "gmv": 75386.84,
+      "orders": 1410,
       "expense": 37828.38,
-      "profit": 2014.25,
-      "margin": 5.06,
+      "profit": 2258.85,
+      "margin": 5.63,
       "categories": [
         {
           "name": "食材进货",
@@ -4130,11 +4130,11 @@
         },
         {
           "name": "小程序",
-          "orders": 45,
-          "gmv": 14310.66,
-          "net": 14030.26,
-          "unpaid": 570.43,
-          "take_rate": 1.96
+          "orders": 57,
+          "gmv": 14555.26,
+          "net": 14274.86,
+          "unpaid": 815.03,
+          "take_rate": 1.93
         },
         {
           "name": "到店收款",
@@ -4148,7 +4148,7 @@
       "income_last_date": "12-29",
       "expense_last_date": "12-29",
       "book_expense": 34828.38,
-      "book_profit": 5014.25,
+      "book_profit": 5258.85,
       "amortized": [
         {
           "name": "房租物业",
@@ -4276,8 +4276,8 @@
     },
     "missing_fixed": [],
     "receivable": {
-      "total": 12154.68,
-      "count": 30,
+      "total": 12399.28,
+      "count": 31,
       "by_platform": [
         {
           "name": "美团外卖",
@@ -4289,7 +4289,7 @@
         },
         {
           "name": "小程序",
-          "amount": 570.43
+          "amount": 815.03
         }
       ],
       "earliest": "12-04"
@@ -5609,47 +5609,29 @@
       "note": "财务流水群12-23至12-29对账补录9笔支出¥1,220.76，车总¥1,866已报销归零，黄¥1,888注明银行卡提款转云云姐；12-21大虾¥630待确认未重复记。"
     },
     "morning_1230": {
-      "as_of": "2026-12-30 东京上午",
-      "checked_day": "2026-12-29",
-      "source": "/workspace/tata/ledger1230_am/after_mt_tb.xlsx",
-      "status": "partial_waiting_firepos",
-      "finance_group": "finance_20261229.md 与 finance_20261230.md 不存在。昨晚 22:4x 已读财务流水群至 12-29 22:38 并入账；今早 Mac 锁屏，之后未再读。",
-      "yesterday_expense": [
-        {
-          "row": 392,
-          "date": "2026-12-29",
-          "detail": "达达/京东秒送配送费充值",
-          "amt": 100,
-          "pay": "公司账户",
-          "method": "微信支付"
-        }
-      ],
-      "income_entered": [
-        {
-          "row": 165,
-          "platform": "美团外卖",
-          "orders": 37,
-          "gmv": 1202.44,
-          "net": 849.94,
-          "status": "未到账",
-          "expected": "2027-01-01"
-        },
-        {
-          "row": 166,
-          "platform": "淘宝",
-          "orders": 24,
-          "gmv": 1018.54,
-          "net": 399.0,
-          "status": "未到账",
-          "expected": "2027-01-01"
-        }
-      ],
-      "miniapp_1229": "未读到。FIREPOS 登录页，当前窗口已是 Fork-10，仍是登录页。昨晚读数未写入收入页。",
-      "payables": 8227.4,
-      "reimburse_staff": 3091.72,
-      "receivable_book": 12154.68,
-      "tb_available": 8367.49,
-      "mt_withdrawable": "未读到，账户页灰屏"
+      "synced_at": "2026-12-30 10:25",
+      "date_checked": "2026-12-29",
+      "meituan": {
+        "orders": 37,
+        "gmv": 1202.44,
+        "net": 849.94
+      },
+      "taobao": {
+        "orders": 24,
+        "gmv": 1018.54,
+        "net": 399.0
+      },
+      "xcx": {
+        "orders": 12,
+        "net": 244.6,
+        "card_prepaid": 120.0,
+        "refunds": 1
+      },
+      "payables_total": 8227.4,
+      "reimburse_total": 3091.72,
+      "total_debt": 11319.12,
+      "taobao_unwithdrawn_confirmed": 9150.67,
+      "note": "12-29三平台收入已录齐（美团849.94、淘宝399.00、小程序244.60，含#9退款扣减1张月卡核销）；Phoebe周卡120入会员充值预收款。"
     }
   },
   "feedback": {
