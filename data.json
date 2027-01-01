@@ -4120,58 +4120,58 @@
   },
   "ledger": {
     "source": "after_write.xlsx",
-    "file_mtime": "2026-12-31 10:42",
+    "file_mtime": "2027-01-01 10:11",
     "as_of": "2026-12-29",
-    "income_as_of": "2026-12-30",
-    "aging_as_of": "2026-12-31",
+    "income_as_of": "2026-12-31",
+    "aging_as_of": "2027-01-01",
     "records": {
-      "expense": 386,
-      "income": 166
+      "expense": 384,
+      "income": 168
     },
     "month": {
       "month": "2026-12",
-      "income": 41331.87,
-      "gmv": 76966.13,
-      "orders": 1456,
-      "expense": 37828.38,
-      "profit": 3503.49,
-      "margin": 8.48,
+      "income": 41785.28,
+      "gmv": 77986.72,
+      "orders": 1482,
+      "expense": 41024.48,
+      "profit": 760.8,
+      "margin": 1.82,
       "categories": [
         {
           "name": "食材进货",
-          "amount": 13187.61,
+          "amount": 13096.71,
           "budget": null,
-          "share": 34.86
+          "share": 31.92
         },
         {
           "name": "包材耗材",
-          "amount": 2386.16,
+          "amount": 2339.83,
           "budget": null,
-          "share": 6.31
+          "share": 5.7
         },
         {
           "name": "营销推广",
           "amount": 961.6,
           "budget": 3000.0,
-          "share": 2.54
+          "share": 2.34
         },
         {
           "name": "水电燃气",
           "amount": 1500.0,
           "budget": null,
-          "share": 3.97
+          "share": 3.66
         },
         {
           "name": "日常杂费",
           "amount": 1240.89,
           "budget": null,
-          "share": 3.28
+          "share": 3.02
         },
         {
           "name": "设备工具",
           "amount": 1106.42,
           "budget": null,
-          "share": 2.92
+          "share": 2.7
         },
         {
           "name": "证照行政",
@@ -4181,48 +4181,48 @@
         },
         {
           "name": "房租物业",
-          "amount": 4390.04,
+          "amount": 7723.37,
           "budget": 3000.0,
-          "share": 11.61,
+          "share": 18.83,
           "amortized": 3000.0
         },
         {
           "name": "人工工资",
           "amount": 11167.66,
           "budget": 13000.0,
-          "share": 29.52
+          "share": 27.22
         },
         {
           "name": "其他",
           "amount": 1888.0,
           "budget": null,
-          "share": 4.99
+          "share": 4.6
         }
       ],
       "platforms": [
         {
           "name": "美团外卖",
-          "orders": 919,
-          "gmv": 40300.79,
-          "net": 18392.88,
-          "unpaid": 8454.73,
-          "take_rate": 54.36
+          "orders": 944,
+          "gmv": 41123.78,
+          "net": 18967.41,
+          "unpaid": 9029.26,
+          "take_rate": 53.88
         },
         {
           "name": "淘宝",
-          "orders": 463,
-          "gmv": 21396.11,
-          "net": 7950.16,
-          "unpaid": 4017.19,
-          "take_rate": 62.84
+          "orders": 464,
+          "gmv": 21593.71,
+          "net": 8069.04,
+          "unpaid": 4136.07,
+          "take_rate": 62.63
         },
         {
           "name": "周卡月卡",
           "orders": 2,
           "gmv": 240.0,
-          "net": 240.0,
+          "net": 0.0,
           "unpaid": 0.0,
-          "take_rate": 0.0
+          "take_rate": 100.0
         },
         {
           "name": "小程序",
@@ -4241,10 +4241,10 @@
           "take_rate": 0.0
         }
       ],
-      "income_last_date": "12-30",
+      "income_last_date": "12-31",
       "expense_last_date": "12-29",
-      "book_expense": 34828.38,
-      "book_profit": 6503.49,
+      "book_expense": 38024.48,
+      "book_profit": 3760.8,
       "amortized": [
         {
           "name": "房租物业",
@@ -4258,64 +4258,64 @@
       "income": 10932.42,
       "gmv": 29572.05,
       "orders": 610,
-      "expense": 25669.99,
-      "profit": -14737.57,
-      "margin": -134.81,
+      "expense": 28957.02,
+      "profit": -18024.6,
+      "margin": -164.87,
       "categories": [
         {
           "name": "食材进货",
           "amount": 9732.62,
           "budget": null,
-          "share": 37.91
+          "share": 33.61
         },
         {
           "name": "包材耗材",
-          "amount": 489.46,
+          "amount": 443.13,
           "budget": null,
-          "share": 1.91
+          "share": 1.53
         },
         {
           "name": "营销推广",
           "amount": 1660.0,
           "budget": 3000.0,
-          "share": 6.47
+          "share": 5.73
         },
         {
           "name": "水电燃气",
           "amount": 1000.0,
           "budget": null,
-          "share": 3.9
+          "share": 3.45
         },
         {
           "name": "日常杂费",
           "amount": 575.4,
           "budget": null,
-          "share": 2.24
+          "share": 1.99
         },
         {
           "name": "设备工具",
           "amount": 4564.0,
           "budget": null,
-          "share": 17.78
+          "share": 15.76
         },
         {
           "name": "证照行政",
           "amount": 50.0,
           "budget": null,
-          "share": 0.19
+          "share": 0.17
         },
         {
           "name": "房租物业",
-          "amount": 3000.0,
+          "amount": 6333.33,
           "budget": 3000.0,
-          "share": 11.69,
+          "share": 21.87,
           "amortized": 3000.0
         },
         {
           "name": "人工工资",
-          "amount": 4598.51,
+          "amount": 4598.54,
           "budget": 13000.0,
-          "share": 17.91
+          "share": 15.88
         },
         {
           "name": "其他",
@@ -4360,8 +4360,8 @@
       ],
       "income_last_date": "11-30",
       "expense_last_date": "11-30",
-      "book_expense": 22669.99,
-      "book_profit": -11737.57,
+      "book_expense": 25957.02,
+      "book_profit": -15024.6,
       "amortized": [
         {
           "name": "房租物业",
@@ -4372,16 +4372,16 @@
     },
     "missing_fixed": [],
     "receivable": {
-      "total": 13443.92,
-      "count": 34,
+      "total": 14137.33,
+      "count": 36,
       "by_platform": [
         {
           "name": "美团外卖",
-          "amount": 8454.73
+          "amount": 9029.26
         },
         {
           "name": "淘宝",
-          "amount": 4017.19
+          "amount": 4136.07
         },
         {
           "name": "小程序",
@@ -4391,7 +4391,7 @@
       "earliest": "12-04"
     },
     "payables": {
-      "total": 8227.4,
+      "total": 8157.4,
       "count": 30,
       "suppliers": [
         {
@@ -4399,26 +4399,26 @@
           "unpaid": 3937.1,
           "count": 15,
           "earliest": "12-01",
-          "days": 30,
+          "days": 31,
           "this_month": 3937.1,
           "aging": {
-            "0-15": 580.0,
-            "16-30": 3357.1,
-            "31-45": 0.0,
+            "0-15": 438.0,
+            "16-30": 3257.6,
+            "31-45": 241.5,
             "45+": 0.0
           }
         },
         {
           "name": "老牛",
-          "unpaid": 2981.0,
+          "unpaid": 2911.0,
           "count": 7,
           "earliest": "12-01",
-          "days": 30,
-          "this_month": 2981.0,
+          "days": 31,
+          "this_month": 2911.0,
           "aging": {
             "0-15": 0.0,
-            "16-30": 2981.0,
-            "31-45": 0.0,
+            "16-30": 2435.0,
+            "31-45": 476.0,
             "45+": 0.0
           }
         },
@@ -4427,12 +4427,12 @@
           "unpaid": 679.5,
           "count": 2,
           "earliest": "12-01",
-          "days": 30,
+          "days": 31,
           "this_month": 679.5,
           "aging": {
             "0-15": 0.0,
-            "16-30": 679.5,
-            "31-45": 0.0,
+            "16-30": 227.7,
+            "31-45": 451.8,
             "45+": 0.0
           }
         },
@@ -4441,7 +4441,7 @@
           "unpaid": 629.8,
           "count": 6,
           "earliest": "11-03",
-          "days": 58,
+          "days": 59,
           "this_month": 161.3,
           "aging": {
             "0-15": 0.0,
@@ -4453,17 +4453,17 @@
       ]
     },
     "reimburse": {
-      "total": 3091.72,
+      "total": 3024.49,
       "people": [
         {
           "name": "孟珊珊",
-          "amount": 2452.18,
-          "count": 31,
+          "amount": 2431.28,
+          "count": 30,
           "earliest": "12-02"
         },
         {
           "name": "吴文佳",
-          "amount": 639.54,
+          "amount": 593.21,
           "count": 7,
           "earliest": "11-25"
         }
@@ -4472,7 +4472,10 @@
       "shareholders_total": 0.0,
       "note": "拙总、车总的垫付按股东投入单列，不算进待报销"
     },
-    "checks": [],
+    "checks": [
+      "本月支出（账本口径，不含房租摊销）：重算 38024.48，账本显示 0.00",
+      "本月收入（实收）：重算 41785.28，账本显示 0.00"
+    ],
     "rent": {
       "cat": "房租物业",
       "label": "房租",
@@ -4514,7 +4517,7 @@
       "cost": null,
       "note": "8 条达人试吃记录金额 ¥0，账本没写吃的是哪道菜，食材成本暂未计入；待珊珊补菜名后按成本表补记"
     },
-    "note": "房租按每月 ¥3,000 摊销计入（已预付），房租不再算缺项。美团实收已扣赏金，不另记。账本记到 12-29（支出）/ 12-30（收入），之后的流水还没录。",
+    "note": "房租按每月 ¥3,000 摊销计入（已预付），房租不再算缺项。美团实收已扣赏金，不另记。账本记到 12-29（支出）/ 12-31（收入），之后的流水还没录。",
     "eve_1212": {
       "read_at": "2026-12-12 东京约 21:20",
       "overview": {
@@ -5870,6 +5873,51 @@
       "cash_gap": 754.9,
       "surplus_with_platform": 8680.64,
       "note": "12-31 晚间经营快照；现金与欠款来自 12-31 中午账本。平台未提现仅淘宝（12-31 早间），未含美团余额和今天淘宝待结算 ¥118.88。今天支出、采购和付款未读到。美团 #2、#7、#8、#12、#26 含什锦泡菜、牛油果25g、日式烧肉汁、果香辣椒干碟：该品项成本待补。30 单全部计入，主菜和已知成本已扣除，上述 4 种小料成本尚未扣除。"
+    },
+    "morning_0101": {
+      "synced_at": "2027-01-01 10:11",
+      "date_checked": "2026-12-31",
+      "status": "partial_waiting_firepos",
+      "ledger_export": "/workspace/tata/ledger0101_am/after_write.xlsx",
+      "ledger_unchanged_before_write": true,
+      "meituan": {
+        "orders": 25,
+        "gmv": 822.99,
+        "net": 574.53,
+        "bill_order_income": 673.86,
+        "other": -99.33,
+        "bounty": 0,
+        "expected_settlement": "2027-01-03",
+        "balance": null,
+        "row": 172
+      },
+      "taobao": {
+        "orders": 4,
+        "gmv": 197.6,
+        "net": 118.88,
+        "order_expected": 130.45,
+        "expected_settlement": "2027-01-03",
+        "available": null,
+        "row": 173
+      },
+      "xcx": {
+        "status": "今早登录页，待主对话重新登录后补读",
+        "evening_1231": {
+          "orders": 1,
+          "paid": 33.9,
+          "balance_paid": 33.9,
+          "recharge": 0
+        }
+      },
+      "payables_total": 8157.4,
+      "reimburse_total": 3024.49,
+      "total_debt": 11181.89,
+      "finance_group": "财务流水群未读到：finance_20261231.md 与 finance_20270101.md 不存在",
+      "cash_known": 10426.99,
+      "bank": 10347.38,
+      "wechat": 79.61,
+      "cash_as_of": "现金结余页 12-31 行已填余额",
+      "note": "12-31 美团 574.53、淘宝 118.88 已录入收入第172、173行。小程序 12-31 今早未读到，未录入。支出仍停在 12-29，12-30、12-31 支出因财务流水群未读到而未补。"
     }
   },
   "feedback": {
